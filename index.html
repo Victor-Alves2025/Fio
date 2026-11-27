@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fio – tarefas e produtividade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header>
+ <div class="bar">
+  <a class="logo" href="#inicio"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Fio</a>
+  <nav aria-label="Principal">
+   <a href="#inicio">Início</a><a href="#tarefas">Tarefas</a><a href="#contato">Contato</a><a href="#acessibilidade">Acessibilidade</a><a href="#entrar">Entrar</a>
+  </nav>
+  <button class="btn alt" id="tema" type="button" aria-pressed="false">Modo escuro</button>
+ </div>
+</header>
+<main id="conteudo" tabindex="-1">
+
+<section id="inicio" aria-labelledby="h-inicio">
+ <div class="hero">
+  <div>
+   <h1 id="h-inicio">Menos abas abertas, mais tarefas concluídas.</h1>
+   <p>O Fio reúne suas tarefas, prioridades e metas da semana em um só lugar. Anote, priorize e acompanhe o progresso sem sair da tela.</p>
+   <p><a class="btn" href="#tarefas">Criar minha primeira tarefa</a> <a class="btn alt" href="#entrar">Entrar na conta</a></p>
+  </div>
+  <div class="card" aria-live="polite">
+   <h2 style="font-size:1.2rem">Seu dia agora</h2>
+   <p id="resumo" style="margin:.2rem 0 .8rem"></p>
+   <div class="prog" role="progressbar" aria-label="Tarefas concluídas" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="pbi"></i></div>
+  </div>
+ </div>
+
+ <h2>Como o Fio ajuda</h2>
+ <div class="grid">
+  <article class="card"><div class="ico" aria-hidden="true">✓</div><h3>Lista com prioridade</h3><p>Marque cada tarefa como alta, média ou baixa e veja o que precisa de atenção primeiro.</p></article>
+  <article class="card"><div class="ico" aria-hidden="true">⌕</div><h3>Busca e filtros</h3><p>Encontre qualquer tarefa pelo texto e alterne entre todas, pendentes e concluídas.</p></article>
+  <article class="card"><div class="ico" aria-hidden="true">◐</div><h3>Feito para todos</h3><p>Modo claro e escuro, fontes maiores, alto contraste e navegação completa pelo teclado.</p></article>
+ </div>
+
+ <div class="carousel card" role="region" aria-roledescription="carrossel" aria-label="Método de trabalho">
+  <div id="slides" aria-live="polite">
+   <div class="slide on"><svg viewBox="0 0 320 180" role="img" aria-label="Calendário com três blocos preenchidos"><rect x="30" y="25" width="260" height="130" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><rect x="30" y="25" width="260" height="30" rx="10" fill="var(--accent)"/><rect x="50" y="75" width="60" height="22" rx="5" fill="var(--accent)"/><rect x="130" y="75" width="60" height="22" rx="5" fill="var(--soft)" stroke="var(--accent)"/><rect x="210" y="75" width="60" height="22" rx="5" fill="var(--soft)" stroke="var(--accent)"/><rect x="50" y="115" width="140" height="22" rx="5" fill="var(--soft)" stroke="var(--accent)"/></svg><div><h3>1. Planeje o dia</h3><p>Escolha até cinco tarefas pela manhã. Um dia com poucas metas claras rende mais que uma lista infinita.</p></div></div>
+   <div class="slide"><svg viewBox="0 0 320 180" role="img" aria-label="Um alvo com uma flecha no centro"><circle cx="160" cy="90" r="70" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><circle cx="160" cy="90" r="45" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="160" cy="90" r="18" fill="var(--accent)"/><path d="M160 90L250 20" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/></svg><div><h3>2. Foque em uma por vez</h3><p>Abra a tarefa mais importante e trabalhe nela sem interrupções. Marque como concluída ao terminar.</p></div></div>
+   <div class="slide"><svg viewBox="0 0 320 180" role="img" aria-label="Gráfico de barras crescente"><rect x="40" y="110" width="40" height="45" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/><rect x="100" y="85" width="40" height="70" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/><rect x="160" y="65" width="40" height="90" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/><rect x="220" y="35" width="40" height="120" fill="var(--accent)"/><line x1="25" y1="155" x2="290" y2="155" stroke="var(--border)" stroke-width="2"/></svg><div><h3>3. Revise a semana</h3><p>Veja quanto foi concluído e ajuste as prioridades da próxima semana com base no que realmente aconteceu.</p></div></div>
+  </div>
+  <div class="ctrl">
+   <button class="btn alt" type="button" id="prev" aria-label="Slide anterior">‹</button>
+   <span id="dots"></span>
+   <button class="btn alt" type="button" id="next" aria-label="Próximo slide">›</button>
+  </div>
+ </div>
+</section>
+
+<section id="tarefas" aria-labelledby="h-tar" hidden>
+ <h2 id="h-tar">Minhas tarefas</h2>
+ <form id="nova" class="card">
+  <div class="row">
+   <div><label for="txt">Nova tarefa</label><input id="txt" required maxlength="120" placeholder="Ex.: entregar relatório de Interfaces"></div>
+   <div><label for="pri">Prioridade</label><select id="pri"><option>Alta</option><option selected>Média</option><option>Baixa</option></select></div>
+   <button class="btn" type="submit">Adicionar</button>
+  </div>
+ </form>
+ <label for="busca">Buscar tarefas</label>
+ <input id="busca" type="search" placeholder="Digite para filtrar">
+ <div class="tabs" role="tablist" aria-label="Filtro de tarefas">
+  <button role="tab" aria-selected="true" data-f="todas">Todas</button>
+  <button role="tab" aria-selected="false" data-f="pend">Pendentes</button>
+  <button role="tab" aria-selected="false" data-f="feitas">Concluídas</button>
+ </div>
+ <ul class="tasks" id="lista" aria-live="polite"></ul>
+</section>
+
+<section id="entrar" aria-labelledby="h-ent" hidden>
+ <h2 id="h-ent">Entrar</h2>
+ <form id="login" class="card" style="max-width:420px" novalidate>
+  <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
+  <label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" minlength="6" required>
+  <p style="margin:1rem 0 0"><button class="btn" type="submit">Entrar</button></p>
+  <p class="msg" id="lmsg" role="status"></p>
+  <p style="color:var(--muted);font-size:.9rem">Versão de demonstração: nenhum dado é enviado ou guardado.</p>
+ </form>
+</section>
+
+<section id="contato" aria-labelledby="h-con" hidden>
+ <h2 id="h-con">Fale com a gente</h2>
+ <form id="contact" class="card" style="max-width:560px" novalidate>
+  <label for="cn">Nome</label><input id="cn" required autocomplete="name">
+  <label for="ce">E-mail</label><input id="ce" type="email" required autocomplete="email">
+  <label for="ca">Assunto</label><select id="ca"><option>Dúvida</option><option>Sugestão</option><option>Problema</option></select>
+  <label for="cm">Mensagem</label><textarea id="cm" rows="5" required></textarea>
+  <p style="margin:1rem 0 0"><button class="btn" type="submit">Enviar mensagem</button></p>
+  <p class="msg" id="cmsg" role="status"></p>
+ </form>
+</section>
+
+<section id="acessibilidade" aria-labelledby="h-ac" hidden>
+ <h2 id="h-ac">Acessibilidade</h2>
+ <div class="card">
+  <div class="opt"><span>Tema</span><button class="btn alt" type="button" id="tema2">Alternar claro/escuro</button></div>
+  <div class="opt"><span>Tamanho da fonte</span><span><button class="btn alt" type="button" data-s="m">Normal</button> <button class="btn alt" type="button" data-s="g">Grande</button> <button class="btn alt" type="button" data-s="xg">Muito grande</button></span></div>
+  <div class="opt"><span>Alto contraste</span><button class="btn alt" type="button" id="alto" aria-pressed="false">Ativar</button></div>
+  <p style="color:var(--muted)">Suas escolhas ficam salvas neste navegador. Todo o site funciona só com o teclado: use Tab, Enter e Espaço.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="bar"><span>© 2026 Fio – projeto acadêmico de Desenvolvimento de Interfaces</span><span><a href="#contato">Contato</a> · <a href="#acessibilidade">Acessibilidade</a></span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
