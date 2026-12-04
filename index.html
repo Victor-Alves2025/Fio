@@ -14,7 +14,7 @@
  <div class="bar">
   <a class="logo" href="#inicio"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Fio</a>
   <nav aria-label="Principal">
-   <a href="#inicio">Início</a><a href="#tarefas">Tarefas</a><a href="#contato">Contato</a><a href="#acessibilidade">Acessibilidade</a><a href="#entrar">Entrar</a>
+   <a href="#inicio">Início</a><a href="#tarefas">Tarefas</a><a href="#contato">Contato</a><a href="#entrar">Entrar</a>
   </nav>
   <button class="btn alt" id="tema" type="button" aria-pressed="false">Modo escuro</button>
  </div>
@@ -112,19 +112,10 @@
  </form>
 </section>
 
-<section id="acessibilidade" aria-labelledby="h-ac" hidden>
- <h2 id="h-ac">Acessibilidade</h2>
- <div class="card">
-  <div class="opt"><span>Tema</span><button class="btn alt" type="button" id="tema2">Alternar claro/escuro</button></div>
-  <div class="opt"><span>Tamanho da fonte</span><span><button class="btn alt" type="button" data-s="m">Normal</button> <button class="btn alt" type="button" data-s="g">Grande</button> <button class="btn alt" type="button" data-s="xg">Muito grande</button></span></div>
-  <div class="opt"><span>Alto contraste</span><button class="btn alt" type="button" id="alto" aria-pressed="false">Ativar</button></div>
-  <p style="color:var(--muted)">Suas escolhas ficam salvas neste navegador. Todo o site funciona só com o teclado: use Tab, Enter e Espaço.</p>
- </div>
-</section>
 </main>
 
 <footer>
- <div class="bar"><span>© 2026 Fio – projeto acadêmico de Desenvolvimento de Interfaces</span><span><a href="#contato">Contato</a> · <a href="#acessibilidade">Acessibilidade</a></span></div>
+ <div class="bar"><span>© 2026 Fio – projeto acadêmico de Desenvolvimento de Interfaces</span><span><a href="#contato">Contato</a></span></div>
 </footer>
 
 <div class="stack">
@@ -134,6 +125,17 @@
  </div>
  <div id="avisos" role="alert"></div>
 </div>
+
+<aside class="dock" id="dock" aria-label="Opções de acessibilidade">
+ <div class="dock-p" id="dockp">
+  <h2>Acessibilidade</h2>
+  <button class="btn alt" type="button" id="tema2">Alternar claro/escuro</button>
+  <div class="dock-g" role="group" aria-label="Tamanho da fonte"><button class="btn alt" type="button" data-s="m" aria-label="Fonte normal">A</button><button class="btn alt" type="button" data-s="g" aria-label="Fonte grande">A+</button><button class="btn alt" type="button" data-s="xg" aria-label="Fonte muito grande">A++</button></div>
+  <button class="btn alt" type="button" id="alto" aria-pressed="false">Ativar alto contraste</button>
+  <small>Use Tab, Enter e Espaço para navegar só com o teclado.</small>
+ </div>
+ <button class="dock-h" type="button" id="dockh" aria-expanded="false" aria-controls="dockp" aria-label="Acessibilidade"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="7" r="1.8" fill="currentColor"/><path d="M6.5 10l6.5 1.5 6.5-1.5M13 11.5V16l-3 5M13 16l3 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</aside>
 
 <script src="script.js"></script>
 </body>

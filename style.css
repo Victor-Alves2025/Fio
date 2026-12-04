@@ -1,7 +1,7 @@
 /* Fio – estilos
    Índice: 1 Temas · 2 Base · 3 Layout · 4 Componentes
    5 Formulários · 6 Tarefas · 7 Carrossel
-   8 Acessibilidade · 9 Rodapé */
+   8 Menu de acessibilidade · 9 Rodapé · 10 Avisos */
 
 
 /* 1. Temas */
@@ -471,16 +471,65 @@ ul.tasks {
 }
 
 
-/* 8. Acessibilidade */
+/* 8. Menu de acessibilidade */
 
-.opt {
+/* Menu lateral */
+.dock {
+  position: fixed;
+  top: 50%;
+  right: env(safe-area-inset-right, 0px);
+  z-index: 12;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: .8rem 0;
-  border-bottom: 1px solid var(--border);
+  transform: translateY(-50%);
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-right: 0;
+  border-radius: .9rem 0 0 .9rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+
+.dock-h {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  min-height: 3.4rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+
+.dock-p {
+  display: grid;
+  align-content: center;
+  gap: .6rem;
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+  transition: width .25s, padding .25s;
+}
+.dock-p h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.dock-g {
+  display: flex;
+  gap: .4rem;
+}
+
+/* Abre ao passar o mouse, ao focar com Tab ou ao clicar no ícone */
+.dock:hover .dock-p,
+.dock:focus-within .dock-p,
+.dock.open .dock-p {
+  width: min(15.5rem, calc(100vw - 5rem));
+  padding: 1rem;
+}
+/* Esc fecha o painel */
+.dock.off .dock-p {
+  width: 0;
+  padding: 0;
 }
 
 /* Menos movimento */
@@ -502,7 +551,7 @@ footer .bar {
 }
 
 
-/* 10. Avisos */
+/* 10. Avisos e frases */
 
 .stack {
   position: fixed;
@@ -514,20 +563,15 @@ footer .bar {
   width: min(22rem, calc(100vw - 2rem));
 }
 
+.pop,
 .aviso {
-  border-left: 6px solid var(--warn);
   box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
 }
+.pop   { border-left: 6px solid var(--accent); }
+.aviso { border-left: 6px solid var(--warn); }
+
+.pop p,
 .aviso p { margin: 0 0 .6rem; }
-
-
-/* Pop-up de frases */
-
-.pop {
-  border-left: 6px solid var(--accent);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
-}
-.pop p { margin: 0 0 .6rem; }
 
 .pop-b {
   display: flex;

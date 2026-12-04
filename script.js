@@ -9,7 +9,7 @@ const t0=st.get("tema",null);if(t0)R.dataset.theme=t0;applyTheme();
 $("#tema").onclick=$("#tema2").onclick=toggleTheme;
 R.dataset.size=st.get("fonte","m");
 $$("[data-s]").forEach(b=>b.onclick=()=>{R.dataset.size=b.dataset.s;st.set("fonte",b.dataset.s)});
-function setC(on){if(on)R.dataset.contrast="high";else delete R.dataset.contrast;$("#alto").setAttribute("aria-pressed",on);$("#alto").textContent=on?"Desativar":"Ativar";st.set("contraste",on)}
+function setC(on){if(on)R.dataset.contrast="high";else delete R.dataset.contrast;$("#alto").setAttribute("aria-pressed",on);$("#alto").textContent=on?"Desativar alto contraste":"Ativar alto contraste";st.set("contraste",on)}
 $("#alto").onclick=()=>setC(!R.dataset.contrast);setC(st.get("contraste",false));
 
 /* frases inspiradoras (pop-up no Início e em Tarefas) */
@@ -24,7 +24,7 @@ pop.addEventListener("mouseenter",()=>clearTimeout(pt));pop.addEventListener("mo
 pop.addEventListener("focusin",()=>clearTimeout(pt));pop.addEventListener("focusout",agenda);
 
 /* abas/rotas por hash */
-const ids=["inicio","tarefas","entrar","contato","acessibilidade"];
+const ids=["inicio","tarefas","entrar","contato"];
 function route(){let id=location.hash.slice(1);if(!ids.includes(id))id="inicio";
  $$("main>section").forEach(s=>s.hidden=s.id!==id);
  $$("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+id)||0);
@@ -83,3 +83,10 @@ check($("#recup"),"#rmsg",f=>"Se o e-mail estiver cadastrado, enviaremos o link 
 $("#esqueci").onclick=()=>{$("#login").hidden=true;$("#recup").hidden=false;$("#re").focus()};
 $("#voltar").onclick=()=>{$("#recup").hidden=true;$("#login").hidden=false;$("#em").focus()};
 check($("#contact"),"#cmsg",f=>"Mensagem enviada (simulação). Responderemos em até dois dias úteis.");
+
+/* menu lateral de acessibilidade */
+const dock=$("#dock"),dh=$("#dockh");
+dh.onclick=()=>{const o=dock.classList.toggle("open");dock.classList.remove("off");dh.setAttribute("aria-expanded",o)};
+dock.addEventListener("keydown",e=>{if(e.key==="Escape"){dock.classList.remove("open");dock.classList.add("off");dh.setAttribute("aria-expanded","false");dh.focus()}});
+dock.addEventListener("mouseleave",()=>dock.classList.remove("off"));
+dock.addEventListener("focusout",e=>{if(!dock.contains(e.relatedTarget))dock.classList.remove("off")});
