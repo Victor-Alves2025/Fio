@@ -30,7 +30,7 @@ function render(){
  vis.forEach(x=>{const li=document.createElement("li");if(x.d)li.className="done";
   const cb=document.createElement("input");cb.type="checkbox";cb.checked=x.d;cb.id="c"+x.id;cb.onchange=()=>{x.d=cb.checked;save();render()};
   const lb=document.createElement("label");lb.htmlFor=cb.id;lb.className="t";lb.style.margin=0;lb.style.fontWeight=400;lb.textContent=x.t;
-  const tg=document.createElement("span");tg.className="tag "+(x.p==="Alta"?"alta":"");tg.textContent="Prioridade "+x.p.toLowerCase();
+  const tg=document.createElement("span");tg.className="tag "+({Alta:"alta",Urgente:"urgente"}[x.p]||"");tg.textContent="Prioridade "+x.p.toLowerCase();
   const dl=document.createElement("button");dl.className="del";dl.type="button";dl.textContent="Excluir";dl.setAttribute("aria-label","Excluir “"+x.t+"”");dl.onclick=()=>{tasks=tasks.filter(y=>y!==x);save();render()};
   li.append(cb,lb,tg,dl);ul.append(li)});
  if(!vis.length){const li=document.createElement("li");li.textContent=tasks.length?"Nenhuma tarefa encontrada. Mude o filtro ou a busca.":"Sem tarefas ainda. Adicione a primeira acima.";ul.append(li)}

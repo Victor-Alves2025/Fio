@@ -402,6 +402,11 @@ ul.tasks {
   color: var(--warn);
   border-color: var(--warn);
 }
+.tag.urgente {
+  background: var(--warn);
+  border-color: var(--warn);
+  color: var(--surface);
+}
 
 .del {
   border: 0;
