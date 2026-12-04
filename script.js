@@ -35,7 +35,7 @@ function render(){
   li.append(cb,lb,tg,dl);ul.append(li)});
  if(!vis.length){const li=document.createElement("li");li.textContent=tasks.length?"Nenhuma tarefa encontrada. Mude o filtro ou a busca.":"Sem tarefas ainda. Adicione a primeira acima.";ul.append(li)}
  const n=tasks.length,f=tasks.filter(x=>x.d).length,pc=n?Math.round(f/n*100):0;
- $("#resumo").textContent=f+" de "+n+" tarefas concluídas ("+pc+"%).";$("#pbi").style.width=pc+"%";$("#pb").setAttribute("aria-valuenow",pc)}
+ ["","2"].forEach(k=>{$("#resumo"+k).textContent=f+" de "+n+" tarefas concluídas ("+pc+"%).";$("#pbi"+k).style.width=pc+"%";$("#pb"+k).setAttribute("aria-valuenow",pc)})}
 $("#nova").onsubmit=e=>{e.preventDefault();const v=$("#txt").value.trim();if(!v)return;tasks.unshift({id:Date.now(),t:v,p:$("#pri").value,d:false});$("#txt").value="";save();render();$("#txt").focus()};
 $("#busca").oninput=render;
 $$(".tabs button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));render()});
