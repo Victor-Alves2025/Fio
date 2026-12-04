@@ -21,6 +21,8 @@ function route(){let id=location.hash.slice(1);if(!ids.includes(id))id="inicio";
 addEventListener("hashchange",()=>{route();$("#conteudo").focus();scrollTo(0,0)});route();
 
 /* tarefas */
+const AVISO=60*60*1000; /* avisa 1 hora antes do prazo */
+function fmt(d){return new Date(d).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 let tasks=st.get("tarefas",[{id:1,t:"Escrever o relatório do projeto final",p:"Alta",d:false},{id:2,t:"Subir as versões no GitHub",p:"Média",d:false},{id:3,t:"Revisar o contraste das cores",p:"Baixa",d:true}]);
 let filtro="todas";
 function save(){st.set("tarefas",tasks)}
@@ -32,14 +34,28 @@ function render(){
   const lb=document.createElement("label");lb.htmlFor=cb.id;lb.className="t";lb.style.margin=0;lb.style.fontWeight=400;lb.textContent=x.t;
   const tg=document.createElement("span");tg.className="tag "+({Alta:"alta",Urgente:"urgente"}[x.p]||"");tg.textContent="Prioridade "+x.p.toLowerCase();
   const dl=document.createElement("button");dl.className="del";dl.type="button";dl.textContent="Excluir";dl.setAttribute("aria-label","Excluir “"+x.t+"”");dl.onclick=()=>{tasks=tasks.filter(y=>y!==x);save();render()};
-  li.append(cb,lb,tg,dl);ul.append(li)});
+  const pz=document.createElement("span");
+  if(x.due){const perto=!x.d&&new Date(x.due)-Date.now()<=AVISO;pz.className="tag "+(perto?"alta":"");pz.textContent=(perto?"Prazo próximo: ":"Prazo: ")+fmt(x.due)}
+  li.append(cb,lb,tg,...(x.due?[pz]:[]),dl);ul.append(li)});
  if(!vis.length){const li=document.createElement("li");li.textContent=tasks.length?"Nenhuma tarefa encontrada. Mude o filtro ou a busca.":"Sem tarefas ainda. Adicione a primeira acima.";ul.append(li)}
  const n=tasks.length,f=tasks.filter(x=>x.d).length,pc=n?Math.round(f/n*100):0;
  ["","2"].forEach(k=>{$("#resumo"+k).textContent=f+" de "+n+" tarefas concluídas ("+pc+"%).";$("#pbi"+k).style.width=pc+"%";$("#pb"+k).setAttribute("aria-valuenow",pc)})}
-$("#nova").onsubmit=e=>{e.preventDefault();const v=$("#txt").value.trim();if(!v)return;tasks.unshift({id:Date.now(),t:v,p:$("#pri").value,d:false});$("#txt").value="";save();render();$("#txt").focus()};
+$("#nova").onsubmit=e=>{e.preventDefault();const v=$("#txt").value.trim();if(!v)return;tasks.unshift({id:Date.now(),t:v,p:$("#pri").value,due:$("#prazo").value||null,n:false,d:false});$("#txt").value="";$("#prazo").value="";save();render();checar();$("#txt").focus()};
 $("#busca").oninput=render;
 $$(".tabs button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));render()});
 render();
+
+/* avisos de prazo: alerta na página + notificação do navegador */
+function aviso(txt){const d=document.createElement("div");d.className="card aviso";const p=document.createElement("p");p.textContent=txt;const b=document.createElement("button");b.type="button";b.className="btn alt";b.textContent="Fechar";b.onclick=()=>d.remove();d.append(p,b);$("#avisos").append(d)}
+function checar(){const agora=Date.now();let mudou=false;
+ tasks.forEach(x=>{if(x.d||!x.due||x.n)return;const falta=new Date(x.due)-agora;if(falta>AVISO)return;
+  x.n=true;mudou=true;const m=(falta<0?"Prazo vencido: ":"Prazo acabando: ")+x.t+" ("+fmt(x.due)+")";aviso(m);
+  if("Notification" in window&&Notification.permission==="granted"){try{new Notification("Fio – prazo",{body:m})}catch(e){}}});
+ if(mudou){save();render()}}
+function nstat(){const s=$("#nst");if(!("Notification" in window)){s.textContent="Seu navegador não oferece notificações; os avisos aparecem na página.";return}
+ s.textContent={granted:"Notificações ativadas.",denied:"Notificações bloqueadas no navegador; os avisos aparecem na página.",default:"Notificações desativadas; os avisos aparecem na página."}[Notification.permission]}
+$("#notif").onclick=()=>{if(!("Notification" in window)){nstat();return}Notification.requestPermission().then(nstat)};
+nstat();setInterval(checar,30000);checar();
 
 /* carrossel (sem rotação automática, por acessibilidade) */
 const sl=$$(".slide");let cur=0;

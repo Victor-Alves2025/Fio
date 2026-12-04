@@ -62,10 +62,12 @@
   <p id="resumo2" style="margin:0 0 .6rem" aria-live="polite"></p>
   <div class="prog" role="progressbar" aria-label="Tarefas concluídas" aria-valuemin="0" aria-valuemax="100" id="pb2"><i id="pbi2"></i></div>
  </div>
+ <p><button class="btn alt" type="button" id="notif">Ativar notificações de prazo</button> <span id="nst" role="status"></span><br><small style="color:var(--muted)">O aviso chega 1 hora antes do prazo e funciona com o site aberto no navegador.</small></p>
  <form id="nova" class="card">
   <div class="row">
    <div><label for="txt">Nova tarefa</label><input id="txt" required maxlength="120" placeholder="Ex.: entregar relatório de Interfaces"></div>
    <div><label for="pri">Prioridade</label><select id="pri"><option>Urgente</option><option>Alta</option><option selected>Média</option><option>Baixa</option></select></div>
+   <div><label for="prazo">Prazo (opcional)</label><input id="prazo" type="datetime-local"></div>
    <button class="btn" type="submit">Adicionar</button>
   </div>
  </form>
@@ -124,6 +126,10 @@
 <footer>
  <div class="bar"><span>© 2026 Fio – projeto acadêmico de Desenvolvimento de Interfaces</span><span><a href="#contato">Contato</a> · <a href="#acessibilidade">Acessibilidade</a></span></div>
 </footer>
+
+<div class="stack">
+ <div id="avisos" role="alert"></div>
+</div>
 
 <script src="script.js"></script>
 </body>

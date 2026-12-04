@@ -500,3 +500,22 @@ footer .bar {
   justify-content: space-between;
   padding: 1.2rem 1rem;
 }
+
+
+/* 10. Avisos */
+
+.stack {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 12;
+  display: grid;
+  gap: .6rem;
+  width: min(22rem, calc(100vw - 2rem));
+}
+
+.aviso {
+  border-left: 6px solid var(--warn);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+.aviso p { margin: 0 0 .6rem; }
