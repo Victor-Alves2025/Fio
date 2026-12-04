@@ -52,4 +52,7 @@ function check(form,msg,ok){form.onsubmit=e=>{e.preventDefault();const m=$(msg);
  if(!form.checkValidity()){m.className="msg err";const bad=form.querySelector(":invalid");m.textContent="Corrija o campo destacado: "+(bad.labels[0]?bad.labels[0].textContent:"campo")+".";bad.focus();return}
  m.className="msg";m.textContent=ok(form);form.reset()}}
 check($("#login"),"#lmsg",f=>"Login simulado com sucesso. Bem-vindo(a) de volta!");
+check($("#recup"),"#rmsg",f=>"Se o e-mail estiver cadastrado, enviaremos o link de recuperação (simulação).");
+$("#esqueci").onclick=()=>{$("#login").hidden=true;$("#recup").hidden=false;$("#re").focus()};
+$("#voltar").onclick=()=>{$("#recup").hidden=true;$("#login").hidden=false;$("#em").focus()};
 check($("#contact"),"#cmsg",f=>"Mensagem enviada (simulação). Responderemos em até dois dias úteis.");

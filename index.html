@@ -85,8 +85,16 @@
   <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
   <label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" minlength="6" required>
   <p style="margin:1rem 0 0"><button class="btn" type="submit">Entrar</button></p>
+  <p style="margin:.8rem 0 0"><button class="link" type="button" id="esqueci">Esqueceu a senha?</button></p>
   <p class="msg" id="lmsg" role="status"></p>
   <p style="color:var(--muted);font-size:.9rem">Versão de demonstração: nenhum dado é enviado ou guardado.</p>
+ </form>
+ <form id="recup" class="card" style="max-width:420px" novalidate hidden>
+  <h3>Recuperar senha</h3>
+  <p>Informe o e-mail da conta e enviaremos um link para criar uma nova senha.</p>
+  <label for="re">E-mail</label><input id="re" type="email" autocomplete="email" required>
+  <p style="margin:1rem 0 0"><button class="btn" type="submit">Enviar link</button> <button class="link" type="button" id="voltar">Voltar ao login</button></p>
+  <p class="msg" id="rmsg" role="status"></p>
  </form>
 </section>
 

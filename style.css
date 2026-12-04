@@ -135,6 +135,8 @@ h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
 h2 { font-size: 1.7rem; }
 h3 { font-size: 1.15rem; }
 
+[hidden] { display: none !important; }
+
 p { max-width: 68ch; }
 a { color: var(--accent); }
 
@@ -408,7 +410,8 @@ ul.tasks {
   color: var(--surface);
 }
 
-.del {
+.del,
+.link {
   border: 0;
   background: none;
   color: var(--text);
