@@ -104,8 +104,11 @@ html[data-size="g"]  { font-size: 118%; }
 html[data-size="xg"] { font-size: 136%; }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
-  min-height: 100%;
+  min-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   background: var(--bg);
   color: var(--text);
   font-family: "Source Sans 3", system-ui, sans-serif;
@@ -207,8 +210,10 @@ nav a[aria-current="page"] {
 
 /* Conteúdo e abas */
 main {
+  flex: 1;                 /* empurra o rodapé para o fim da tela */
+  width: 100%;
   max-width: 1080px;
-  margin: auto;
+  margin: 0 auto;
   padding: 1.5rem 1rem 3rem;
 }
 
