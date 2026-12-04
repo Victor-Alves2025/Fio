@@ -1,5 +1,7 @@
 # Fio – plataforma de tarefas e produtividade
 
+Siga o Fio de seu progresso! Site de monitoramente do tarefas e metas.
+
 Site estático feito com HTML, CSS e JavaScript puros, sem frameworks e sem etapa de build. Projeto final da disciplina Desenvolvimento de Interfaces 2/2026.
 
 **Site publicado:** https://Victor-Alves2025.github.io/Fio/
