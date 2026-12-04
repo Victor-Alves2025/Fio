@@ -519,3 +519,18 @@ footer .bar {
   box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
 }
 .aviso p { margin: 0 0 .6rem; }
+
+
+/* Pop-up de frases */
+
+.pop {
+  border-left: 6px solid var(--accent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+.pop p { margin: 0 0 .6rem; }
+
+.pop-b {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}

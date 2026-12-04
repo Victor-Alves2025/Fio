@@ -12,12 +12,23 @@ $$("[data-s]").forEach(b=>b.onclick=()=>{R.dataset.size=b.dataset.s;st.set("font
 function setC(on){if(on)R.dataset.contrast="high";else delete R.dataset.contrast;$("#alto").setAttribute("aria-pressed",on);$("#alto").textContent=on?"Desativar":"Ativar";st.set("contraste",on)}
 $("#alto").onclick=()=>setC(!R.dataset.contrast);setC(st.get("contraste",false));
 
+/* frases inspiradoras (pop-up no Início e em Tarefas) */
+const FR=["Um passo por vez já é movimento. Comece pela tarefa mais simples.","Feito é melhor que perfeito: conclua hoje e aperfeiçoe amanhã.","Pequenas tarefas concluídas somam grandes resultados.","Respire fundo. Você não precisa fazer tudo hoje, só o que mais importa.","Organizar o dia já é metade do trabalho.","O progresso de hoje é a tranquilidade de amanhã.","Foco em uma coisa por vez rende mais do que dez começadas.","Cada item riscado da lista é uma vitória. Comemore.","Descansar também faz parte de produzir. Faça uma pausa curta.","Comece agora, mesmo que seja por cinco minutos."];
+let pi=-1,pt;const pop=$("#pop");
+function nova(){let i;do{i=Math.floor(Math.random()*FR.length)}while(i===pi);pi=i;$("#popT").textContent=FR[i]}
+function fecha(){clearTimeout(pt);pop.hidden=true}
+function agenda(){clearTimeout(pt);pt=setTimeout(fecha,12000)}
+function popup(id){if(id==="inicio"||id==="tarefas"){nova();pop.hidden=false;agenda()}else fecha()}
+$("#popX").onclick=fecha;$("#popN").onclick=()=>{nova();agenda()};
+pop.addEventListener("mouseenter",()=>clearTimeout(pt));pop.addEventListener("mouseleave",agenda);
+pop.addEventListener("focusin",()=>clearTimeout(pt));pop.addEventListener("focusout",agenda);
+
 /* abas/rotas por hash */
 const ids=["inicio","tarefas","entrar","contato","acessibilidade"];
 function route(){let id=location.hash.slice(1);if(!ids.includes(id))id="inicio";
  $$("main>section").forEach(s=>s.hidden=s.id!==id);
  $$("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+id)||0);
- $$("nav a").forEach(a=>{if(a.hash==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+ $$("nav a").forEach(a=>{if(a.hash==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});popup(id)}
 addEventListener("hashchange",()=>{route();$("#conteudo").focus();scrollTo(0,0)});route();
 
 /* tarefas */
